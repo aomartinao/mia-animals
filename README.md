@@ -103,11 +103,10 @@ re-deploys `main` without a new commit.
 
 ### Merging
 
-A pull request with the **`automerge`** label is merged by GitHub Actions
-(`.github/workflows/merge-on-green.yml`) as soon as the tests are green for its last commit. It
-then starts the tests on `main`, and their deploy job publishes the site. Set the label when the
-pull request is reviewed and ready to go live: `gh pr edit <number> --add-label automerge`.
-Without the label nothing merges by itself, and a pull request from a fork is always merged by
-hand.
+A ruleset on `main` requires a pull request and a green `test` check, and GitHub's own auto-merge
+is switched on. When a pull request is reviewed and ready to go live, run
+`gh pr merge <number> --auto --merge`: GitHub merges it as soon as the tests are green, and that
+merge deploys the site like any other push to `main`. Without that command nothing merges by
+itself.
 
 More detail is in [`docs/architecture.md`](docs/architecture.md) and [`docs/operations.md`](docs/operations.md).
