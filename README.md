@@ -101,4 +101,12 @@ Every push to `main` that passes the tests deploys Firebase Hosting and `firesto
 deploy needs the `FIREBASE_SERVICE_ACCOUNT` repository secret. The Actions "Run workflow" button
 re-deploys `main` without a new commit.
 
+### Merging
+
+A ruleset on `main` requires a pull request and a green `test` check, and GitHub's own auto-merge
+is switched on. When a pull request is reviewed and ready to go live, run
+`gh pr merge <number> --auto --merge`: GitHub merges it as soon as the tests are green, and that
+merge deploys the site like any other push to `main`. Without that command nothing merges by
+itself.
+
 More detail is in [`docs/architecture.md`](docs/architecture.md) and [`docs/operations.md`](docs/operations.md).
