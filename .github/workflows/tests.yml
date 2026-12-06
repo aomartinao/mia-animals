@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -57,12 +57,12 @@ jobs:
     env:
       SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: env.SA != ''
         with:
           persist-credentials: false   # never leave a token in .git/ next to the published files
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: env.SA != ''
         with:
           node-version: 22
